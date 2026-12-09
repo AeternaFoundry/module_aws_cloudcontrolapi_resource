@@ -9,6 +9,10 @@ Optional:
     - role_arn
     - schema
     - type_version_id
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -18,6 +22,11 @@ EOT
     role_arn        = optional(string)
     schema          = optional(string)
     type_version_id = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

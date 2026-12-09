@@ -7,5 +7,14 @@ resource "aws_cloudcontrolapi_resource" "cloudcontrolapi_resources" {
   role_arn        = each.value.role_arn
   schema          = each.value.schema
   type_version_id = each.value.type_version_id
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
